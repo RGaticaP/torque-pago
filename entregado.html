@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque · ¡Pedido entregado!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ef,#0f1014);--card:light-dark(#fff,#1d2027);--ink:light-dark(#1b1d22,#f3f1ec);--soft:light-dark(#6c717a,#a3a8b1);--line:light-dark(#e2ded7,#2c3039);--rojo:#e3262b;--est:#2eb872}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:linear-gradient(#15171c,#262a33);color:#fff;padding:22px max(5vw,18px) 84px;position:relative;overflow:hidden}
+.marca{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.06em;font-size:20px}
+.marca small{display:block;font:500 12px Barlow,sans-serif;letter-spacing:0;color:#b9bdc5}
+.gear{position:absolute;right:-70px;top:-60px;width:260px;opacity:.06;animation:gira 40s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ico{width:112px;height:112px;margin:28px auto 0;border-radius:50%;background:var(--est);display:grid;place-items:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--est) 25%,transparent);animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+h1{font-family:"Barlow Condensed",sans-serif;text-align:center;font-size:40px;line-height:1.05;margin:18px 0 4px;text-wrap:balance}
+.sub{text-align:center;color:#d5d8de;margin:0 auto;max-width:440px}
+main{max-width:520px;margin:-58px auto 0;padding:0 16px 40px;position:relative}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.10);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.row span{color:var(--soft)}.row b{white-space:nowrap}
+.estado{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--est)}
+.punto{width:10px;height:10px;border-radius:50%;background:currentColor;animation:late 1.4s ease-in-out infinite}
+@keyframes late{50%{opacity:.25;transform:scale(.7)}}
+h2{font-family:"Barlow Condensed",sans-serif;font-size:24px;margin:26px 0 6px}
+.pasos{list-style:none;margin:10px 0 0;padding:0}
+.pasos li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.pasos li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.pasos li.hecho:not(:last-child)::before{background:var(--rojo)}
+.n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line);color:var(--soft)}
+.hecho .n{background:var(--rojo);color:#fff}
+.ahora .n{background:transparent;border:2px solid var(--est);color:var(--est)}
+.pasos b{display:block}.pasos p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.nota{margin-top:6px;font-size:13px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M43 4h14l2 11 7 3 9-7 10 10-7 9 3 7 11 2v14l-11 2-3 7 7 9-10 10-9-7-7 3-2 11H43l-2-11-7-3-9 7-10-10 7-9-3-7-11-2V43l11-2 3-7-7-9 10-10 9 7 7-3zM50 33a17 17 0 1 0 0 34 17 17 0 0 0 0-34z"/></svg>
+  <div class="marca">
+    <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3262b" d="M43 4h14l2 11 7 3 9-7 10 10-7 9 3 7 11 2v14l-11 2-3 7 7 9-10 10-9-7-7 3-2 11H43l-2-11-7-3-9 7-10-10 7-9-3-7-11-2V43l11-2 3-7-7-9 10-10 9 7 7-3zM50 33a17 17 0 1 0 0 34 17 17 0 0 0 0-34z"/></svg>
+    <div>TORQUE AUTOPARTES<small>¡Pedido entregado!</small></div>
+  </div>
+  <div class="ico"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/></svg></div>
+  <h1>¡Pedido entregado!</h1>
+  <p class="sub">Gracias por comprar en Torque Autopartes.</p>
+</header>
+<main>
+  <section class="card" aria-label="Datos del pedido">
+    <div class="row"><span>Pedido</span><b id="ticket">—</b></div>
+    <div class="row"><span>Pagado</span><b id="fecha">—</b></div><div class="row"><span>Entregado el</span><b id="entregado">—</b></div>
+    <div class="row"><span>Estado</span><b class="estado"><i class="punto"></i>Entregado</b></div>
+  </section>
+  <h2>Seguimiento</h2><ol class="pasos"><li class="hecho"><span class="n">✓</span><div><b>Pago confirmado</b><p id="p0"></p></div></li><li class="hecho"><span class="n">✓</span><div><b>Preparando tu pedido</b><p id="p1"></p></div></li><li class="hecho"><span class="n">✓</span><div><b>En camino</b><p id="p2"></p></div></li><li class="hecho"><span class="n">✓</span><div><b>Entregado</b><p id="p3"></p></div></li></ol>
+  <p class="nota">Si algo no quedó bien, muéstranos tu ticket en tienda.<br>Proyecto escolar · Desarrollado por GATO DEV</p>
+</main>
+<script>
+{
+  // los datos vienen en la liga que arma la app: ?t=ticket&f=fecha&e=fecha de entrega
+  const q = new URLSearchParams(location.search);
+  const h = decodeURIComponent(location.hash.replace('#', ''));
+  const txt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+  const t = q.get('t') || h;
+  txt('ticket', /^TQ-\d+$/.test(t) ? t : 'Tu pedido');
+  const d = new Date(), dos = n => String(n).padStart(2, '0');
+  const hoy = dos(d.getDate()) + '/' + dos(d.getMonth() + 1) + '/' + d.getFullYear();
+  txt('fecha', q.get('f') || hoy);
+  txt('entrega', q.get('e'));
+  txt('entregado', q.get('r') || hoy);
+  txt('p0', q.get('c') ? 'Confirmado el ' + q.get('c') : '');
+  txt('p2', q.get('e') ? 'Llega el ' + q.get('e') : '');
+  txt('p3', q.get('r') ? 'Entregado el ' + q.get('r') : '');
+}
+</script>
+</body>
+</html>
